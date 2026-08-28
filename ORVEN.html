@@ -1,0 +1,2597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ORVÉN — Architectural Night</title>
+  <meta
+    name="description"
+    content="ORVÉN — Modern interiors, architectural spaces and curated material experiences."
+  />
+
+  <style>
+    /* =========================================================
+       ORVÉN DESIGN SYSTEM
+       ========================================================= */
+
+    :root {
+      --obsidian: #0B0D0C;
+      --forest: #18211D;
+      --sage: #A7B8A8;
+      --mineral: #E8E9E3;
+      --lime: #C8FF6A;
+
+      --border: rgba(232, 233, 227, 0.12);
+      --soft-border: rgba(167, 184, 168, 0.15);
+      --muted: rgba(232, 233, 227, 0.58);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --max-width: 1440px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+      background: var(--obsidian);
+      color: var(--mineral);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    ::selection {
+      background: var(--lime);
+      color: var(--obsidian);
+    }
+
+    /* =========================================================
+       GLOBAL
+       ========================================================= */
+
+    .container {
+      width: min(100% - 40px, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: 120px 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 48px;
+    }
+
+    .eyebrow {
+      color: var(--lime);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(38px, 5vw, 76px);
+      font-weight: 500;
+      letter-spacing: -0.055em;
+      line-height: 0.98;
+    }
+
+    .section-description {
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--mineral);
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: 0.25s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--obsidian);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      color: var(--obsidian);
+      background: #d2ff88;
+      border-color: #d2ff88;
+    }
+
+    /* =========================================================
+       NAVIGATION
+       ========================================================= */
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(11, 13, 12, 0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      width: min(100% - 40px, var(--max-width));
+      margin: auto;
+      height: 64px;
+      border: 1px solid var(--border);
+      background: rgba(24, 33, 29, 0.7);
+      backdrop-filter: blur(20px);
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 0 22px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.12em;
+    }
+
+    .logo-mark {
+      width: 9px;
+      height: 9px;
+      background: var(--lime);
+      border-radius: 50%;
+      box-shadow: 0 0 18px rgba(200, 255, 106, 0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 10px 13px;
+      font-size: 13px;
+      color: var(--muted);
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--mineral);
+      background: rgba(232, 233, 227, 0.06);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-actions .btn {
+      min-height: 44px;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mineral);
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+
+    .hero {
+      min-height: 100svh;
+      padding-top: 150px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 650px;
+      height: 650px;
+      border-radius: 50%;
+      background: rgba(200, 255, 106, 0.06);
+      filter: blur(120px);
+      top: 10%;
+      right: -20%;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: end;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(70px, 11vw, 170px);
+      letter-spacing: -0.08em;
+      line-height: 0.8;
+      font-weight: 500;
+      max-width: 1000px;
+    }
+
+    .hero-copy h1 span {
+      color: var(--lime);
+      display: block;
+    }
+
+    .hero-copy p {
+      max-width: 520px;
+      margin-top: 36px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      min-height: 610px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: var(--forest);
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      min-height: 610px;
+      object-fit: cover;
+      opacity: 0.82;
+      filter: saturate(0.8);
+    }
+
+    .hero-card {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      padding: 18px;
+      border: 1px solid rgba(232, 233, 227, 0.15);
+      background: rgba(11, 13, 12, 0.76);
+      backdrop-filter: blur(18px);
+      border-radius: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-card small {
+      color: var(--muted);
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .hero-card strong {
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       CATEGORY / ROOM EXPLORER
+       ========================================================= */
+
+    .room-tabs,
+    .filter-tabs,
+    .material-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 10px 16px;
+      transition: 0.2s ease;
+    }
+
+    .tab:hover,
+    .tab.active {
+      background: var(--lime);
+      color: var(--obsidian);
+      border-color: var(--lime);
+    }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .room-card {
+      position: relative;
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--forest);
+    }
+
+    .room-card img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .room-card:hover img {
+      transform: scale(1.045);
+    }
+
+    .room-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 24px;
+      background: linear-gradient(
+        to top,
+        rgba(11, 13, 12, 0.85),
+        rgba(11, 13, 12, 0)
+      );
+    }
+
+    .room-overlay h3 {
+      font-size: 23px;
+      font-weight: 500;
+    }
+
+    .room-overlay span {
+      color: var(--sage);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    /* =========================================================
+       PROJECT GALLERY
+       ========================================================= */
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      border: 1px solid var(--border);
+      background: var(--forest);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .project-card:nth-child(1),
+    .project-card:nth-child(4) {
+      grid-column: span 7;
+    }
+
+    .project-card:nth-child(2),
+    .project-card:nth-child(3) {
+      grid-column: span 5;
+    }
+
+    .project-card:nth-child(n + 5) {
+      grid-column: span 4;
+    }
+
+    .project-image {
+      aspect-ratio: 1.35 / 1;
+      overflow: hidden;
+    }
+
+    .project-card img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .project-meta {
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .project-title {
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .project-category {
+      color: var(--sage);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .heart {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      transition: 0.2s ease;
+      flex: 0 0 auto;
+    }
+
+    .heart.saved {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: var(--obsidian);
+    }
+
+    /* =========================================================
+       MATERIAL LIBRARY
+       ========================================================= */
+
+    .material-panel {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 30px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      background: var(--forest);
+      border-radius: var(--radius);
+    }
+
+    .material-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .material-item {
+      padding: 18px;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      text-align: left;
+      background: rgba(232, 233, 227, 0.03);
+      color: var(--mineral);
+      transition: 0.2s ease;
+    }
+
+    .material-item.active {
+      border-color: var(--lime);
+      background: rgba(200, 255, 106, 0.06);
+    }
+
+    .material-item span {
+      display: block;
+      color: var(--sage);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .material-display {
+      min-height: 430px;
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .material-display img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .material-display-content {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      padding: 18px;
+      border-radius: 15px;
+      background: rgba(11, 13, 12, 0.75);
+      backdrop-filter: blur(15px);
+    }
+
+    /* =========================================================
+       BEFORE / AFTER
+       ========================================================= */
+
+    .before-after {
+      position: relative;
+      height: 640px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--forest);
+      --position: 50%;
+    }
+
+    .before-after img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .before-image {
+      clip-path: inset(0 calc(100% - var(--position)) 0 0);
+    }
+
+    .slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      left: var(--position);
+      transform: translateX(-50%);
+      background: var(--mineral);
+      z-index: 4;
+    }
+
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--position);
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--mineral);
+      background: var(--obsidian);
+      color: var(--mineral);
+      border-radius: 50%;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+    }
+
+    .compare-label {
+      position: absolute;
+      top: 20px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(11, 13, 12, 0.7);
+      backdrop-filter: blur(12px);
+      font-size: 11px;
+      z-index: 6;
+    }
+
+    .compare-before {
+      left: 20px;
+    }
+
+    .compare-after {
+      right: 20px;
+    }
+
+    #beforeAfterRange {
+      width: 100%;
+      margin-top: 24px;
+      accent-color: var(--lime);
+    }
+
+    /* =========================================================
+       STYLE QUIZ
+       ========================================================= */
+
+    .quiz {
+      border: 1px solid var(--border);
+      background: var(--forest);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+
+    .quiz-progress {
+      height: 3px;
+      background: rgba(232, 233, 227, 0.08);
+      margin-bottom: 38px;
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .quiz-progress span {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: var(--lime);
+      transition: 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: clamp(26px, 4vw, 42px);
+      letter-spacing: -0.04em;
+      margin-bottom: 24px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quiz-option {
+      padding: 18px;
+      border: 1px solid var(--border);
+      background: rgba(232, 233, 227, 0.03);
+      color: var(--mineral);
+      border-radius: 15px;
+      text-align: left;
+      transition: 0.2s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--lime);
+      transform: translateY(-2px);
+    }
+
+    .quiz-result {
+      display: none;
+      padding-top: 20px;
+    }
+
+    .quiz-result h3 {
+      font-size: 42px;
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       COLOR EXPLORER
+       ========================================================= */
+
+    .color-explorer {
+      display: grid;
+      grid-template-columns: 0.7fr 1.3fr;
+      gap: 16px;
+    }
+
+    .color-controls {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .color-btn {
+      min-height: 130px;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      position: relative;
+      overflow: hidden;
+      color: white;
+      text-align: left;
+      padding: 15px;
+    }
+
+    .color-btn span {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      font-size: 12px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+    }
+
+    .color-room {
+      min-height: 450px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(
+          125deg,
+          #111 0%,
+          #333 45%,
+          #8c9d8e 100%
+        );
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .color-room::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 14px solid rgba(232, 233, 227, 0.35);
+      transform: perspective(600px) rotateX(4deg);
+      opacity: 0.75;
+    }
+
+    .color-room-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: rgba(11, 13, 12, 0.7);
+      backdrop-filter: blur(12px);
+      padding: 13px 16px;
+      border-radius: 14px;
+    }
+
+    /* =========================================================
+       360 ROOM VIEW
+       ========================================================= */
+
+    .viewer {
+      height: 600px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,0.05),
+          rgba(0,0,0,0.42)
+        ),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90")
+        center/cover;
+    }
+
+    .viewer:active {
+      cursor: grabbing;
+    }
+
+    .viewer-content {
+      position: absolute;
+      inset: auto 22px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+    }
+
+    .viewer-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(11, 13, 12, 0.7);
+      backdrop-filter: blur(12px);
+      color: var(--sage);
+      font-size: 11px;
+    }
+
+    /* =========================================================
+       CONSULTATION
+       ========================================================= */
+
+    .consultation {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 25px;
+      padding: 25px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--forest);
+    }
+
+    .consultation-copy {
+      padding: 30px;
+      border-radius: 18px;
+      background: rgba(11, 13, 12, 0.45);
+    }
+
+    .consultation-copy h3 {
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .consultation-copy p {
+      color: var(--muted);
+      margin-top: 18px;
+      max-width: 420px;
+    }
+
+    .form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .input,
+    .textarea,
+    .select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: rgba(232, 233, 227, 0.03);
+      color: var(--mineral);
+      border-radius: 13px;
+      padding: 15px 16px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    .input:focus,
+    .textarea:focus,
+    .select:focus {
+      border-color: var(--lime);
+    }
+
+    .textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .select option {
+      color: #111;
+    }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 80px;
+    }
+
+    .footer-main {
+      padding: 65px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .footer-brand {
+      font-size: clamp(60px, 9vw, 130px);
+      letter-spacing: -0.08em;
+      line-height: 0.8;
+      font-weight: 500;
+    }
+
+    .footer-brand span {
+      color: var(--lime);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-bottom {
+      padding: 18px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    /* =========================================================
+       MODAL / CASE STUDY
+       ========================================================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      backdrop-filter: blur(12px);
+      z-index: 3000;
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: grid;
+    }
+
+    .modal-card {
+      width: min(980px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      border: 1px solid var(--border);
+      background: var(--forest);
+      border-radius: 24px;
+      position: relative;
+    }
+
+    .modal-image {
+      height: 440px;
+    }
+
+    .modal-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-content {
+      padding: 28px;
+    }
+
+    .modal-content h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 500;
+      letter-spacing: -0.05em;
+    }
+
+    .modal-content p {
+      max-width: 720px;
+      color: var(--muted);
+      margin-top: 16px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(11,13,12,0.68);
+      color: white;
+      z-index: 2;
+    }
+
+    /* =========================================================
+       TOAST
+       ========================================================= */
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--lime);
+      color: var(--obsidian);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 5000;
+      transition: 0.25s ease;
+    }
+
+    .toast.active {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .material-panel,
+      .color-explorer,
+      .consultation {
+        grid-template-columns: 1fr;
+      }
+
+      .room-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-visual {
+        min-height: 500px;
+      }
+
+      .hero-visual img {
+        min-height: 500px;
+      }
+
+      .project-card:nth-child(n) {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .nav-links,
+      .nav-actions .btn {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav {
+        position: relative;
+      }
+
+      .nav.mobile-open {
+        border-radius: 24px;
+      }
+
+      .nav.mobile-open .nav-links {
+        display: flex;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px;
+        background: rgba(24, 33, 29, 0.97);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+      }
+
+      .nav.mobile-open .nav-links a {
+        padding: 14px;
+      }
+
+      .hero {
+        padding-top: 130px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(64px, 17vw, 125px);
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .section {
+        padding: 90px 0;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .project-card:nth-child(n) {
+        grid-column: span 12;
+      }
+
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-main {
+        align-items: start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container,
+      .nav {
+        width: min(100% - 24px, var(--max-width));
+      }
+
+      .section {
+        padding: 72px 0;
+      }
+
+      .hero-copy p {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .room-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .room-card {
+        min-height: 360px;
+      }
+
+      .material-panel {
+        padding: 14px;
+      }
+
+      .before-after {
+        height: 400px;
+      }
+
+      .quiz {
+        padding: 22px;
+      }
+
+      .color-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .viewer {
+        height: 450px;
+      }
+
+      .consultation {
+        padding: 14px;
+      }
+
+      .consultation-copy {
+        padding: 22px;
+      }
+
+      .consultation-copy h3 {
+        font-size: 34px;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =======================================================
+       NAV
+       ======================================================= -->
+
+  <header id="header">
+    <nav class="nav" id="nav">
+
+      <a href="#home" class="logo">
+        <span class="logo-mark"></span>
+        ORVÉN
+      </a>
+
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#materials">Materials</a>
+        <a href="#styles">Style Finder</a>
+        <a href="#consultation">Consultation</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#projects" class="btn">Explore</a>
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+
+  <!-- =======================================================
+       HERO
+       ======================================================= -->
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container">
+
+        <div class="hero-grid">
+
+          <div class="hero-copy">
+            <div class="eyebrow">Architectural Night / 2026</div>
+
+            <h1>
+              Spaces
+              <span>with soul.</span>
+            </h1>
+
+            <p>
+              ORVÉN creates refined interiors where architecture,
+              material and atmosphere meet. Minimal forms.
+              Strong character. Quiet luxury.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">
+                Explore Projects →
+              </a>
+
+              <a href="#consultation" class="btn">
+                Start a Project
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+
+            <img
+              src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=90"
+              alt="Modern architectural interior"
+            />
+
+            <div class="hero-card">
+              <div>
+                <small>Featured Residence</small>
+                <strong>Monolith House / 01</strong>
+              </div>
+
+              <span>↓</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         ROOMS
+         ===================================================== -->
+
+    <section class="section" id="rooms">
+      <div class="container">
+
+        <div class="section-header">
+
+          <div>
+            <div class="eyebrow">Room Explorer</div>
+            <h2 class="section-title">Explore the room.</h2>
+          </div>
+
+          <p class="section-description">
+            Discover how ORVÉN approaches different spaces,
+            from calm bedrooms to sculptural kitchens.
+          </p>
+
+        </div>
+
+        <div class="room-tabs" style="margin-bottom:24px;">
+          <button class="tab active" data-room="all">All</button>
+          <button class="tab" data-room="living">Living</button>
+          <button class="tab" data-room="bedroom">Bedroom</button>
+          <button class="tab" data-room="kitchen">Kitchen</button>
+          <button class="tab" data-room="bathroom">Bathroom</button>
+        </div>
+
+        <div class="room-grid" id="roomGrid">
+
+          <article class="room-card" data-room="living">
+            <img
+              src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1000&q=85"
+              alt="Living room"
+            />
+            <div class="room-overlay">
+              <h3>Living</h3>
+              <span>01 / Atmosphere</span>
+            </div>
+          </article>
+
+          <article class="room-card" data-room="bedroom">
+            <img
+              src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"
+              alt="Bedroom"
+            />
+            <div class="room-overlay">
+              <h3>Bedroom</h3>
+              <span>02 / Retreat</span>
+            </div>
+          </article>
+
+          <article class="room-card" data-room="kitchen">
+            <img
+              src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85"
+              alt="Kitchen"
+            />
+            <div class="room-overlay">
+              <h3>Kitchen</h3>
+              <span>03 / Function</span>
+            </div>
+          </article>
+
+          <article class="room-card" data-room="bathroom">
+            <img
+              src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85"
+              alt="Bathroom"
+            />
+            <div class="room-overlay">
+              <h3>Bathroom</h3>
+              <span>04 / Ritual</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         PROJECTS
+         ===================================================== -->
+
+    <section class="section" id="projects">
+      <div class="container">
+
+        <div class="section-header">
+
+          <div>
+            <div class="eyebrow">Selected Work</div>
+            <h2 class="section-title">Projects.</h2>
+          </div>
+
+          <div>
+            <div class="filter-tabs">
+              <button class="tab active" data-filter="all">All</button>
+              <button class="tab" data-filter="residential">Residential</button>
+              <button class="tab" data-filter="commercial">Commercial</button>
+              <button class="tab" data-filter="minimal">Minimal</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="project-grid" id="projectGrid">
+
+          <article class="project-card"
+            data-category="residential"
+            data-title="Monolith House"
+            data-description="A restrained residence built around stone, timber and natural daylight. The project uses strong architectural geometry with warm tactile details."
+            data-image="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90">
+
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"
+                alt="Monolith House"
+              />
+            </div>
+
+            <div class="project-meta">
+              <div>
+                <div class="project-title">Monolith House</div>
+                <div class="project-category">Residential / 2026</div>
+              </div>
+              <button class="heart" aria-label="Save project">♡</button>
+            </div>
+
+          </article>
+
+
+          <article class="project-card"
+            data-category="commercial"
+            data-title="Noir Atelier"
+            data-description="A dark contemporary workspace where architectural lighting and sculptural furniture define the atmosphere."
+            data-image="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=90">
+
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85"
+                alt="Noir Atelier"
+              />
+            </div>
+
+            <div class="project-meta">
+              <div>
+                <div class="project-title">Noir Atelier</div>
+                <div class="project-category">Commercial / 2026</div>
+              </div>
+              <button class="heart" aria-label="Save project">♡</button>
+            </div>
+
+          </article>
+
+
+          <article class="project-card"
+            data-category="minimal"
+            data-title="Sage Apartment"
+            data-description="Soft mineral tones, natural textures and controlled geometry come together in a quiet urban apartment."
+            data-image="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1800&q=90">
+
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=85"
+                alt="Sage Apartment"
+              />
+            </div>
+
+            <div class="project-meta">
+              <div>
+                <div class="project-title">Sage Apartment</div>
+                <div class="project-category">Minimal / 2026</div>
+              </div>
+              <button class="heart" aria-label="Save project">♡</button>
+            </div>
+
+          </article>
+
+
+          <article class="project-card"
+            data-category="residential"
+            data-title="Concrete Villa"
+            data-description="A monolithic villa defined by concrete, glass, deep shadows and framed landscape views."
+            data-image="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=90">
+
+            <div class="project-image">
+              <img
+                src="https://images.unsplash.com/photo-1600585154340-be6161a56a56a0c?auto=format&fit=crop&w=1200&q=85"
+                alt="Concrete Villa"
+                onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85'"
+              />
+            </div>
+
+            <div class="project-meta">
+              <div>
+                <div class="project-title">Concrete Villa</div>
+                <div class="project-category">Residential / 2026</div>
+              </div>
+              <button class="heart" aria-label="Save project">♡</button>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         BEFORE / AFTER
+         ===================================================== -->
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Transformation</div>
+            <h2 class="section-title">Before / After.</h2>
+          </div>
+
+          <p class="section-description">
+            Drag across the space to reveal the transformation.
+          </p>
+        </div>
+
+        <div
+          class="before-after"
+          id="beforeAfter"
+          style="--position:50%;"
+        >
+
+          <img
+            class="after-image"
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=90"
+            alt="After interior"
+          />
+
+          <img
+            class="before-image"
+            src="https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=2000&q=90"
+            alt="Before interior"
+          />
+
+          <span class="compare-label compare-before">
+            BEFORE
+          </span>
+
+          <span class="compare-label compare-after">
+            AFTER
+          </span>
+
+          <div class="slider-line"></div>
+
+          <button class="slider-handle" aria-label="Drag comparison">
+            ↔
+          </button>
+
+        </div>
+
+        <input
+          id="beforeAfterRange"
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Before and after comparison"
+        />
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         MATERIAL LIBRARY
+         ===================================================== -->
+
+    <section class="section" id="materials">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Material Library</div>
+            <h2 class="section-title">Matter matters.</h2>
+          </div>
+
+          <p class="section-description">
+            Explore the tactile materials behind ORVÉN spaces.
+          </p>
+        </div>
+
+        <div class="material-panel">
+
+          <div class="material-list">
+
+            <button
+              class="material-item active"
+              data-name="Marble"
+              data-description="Cool, refined and timeless."
+              data-image="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85"
+            >
+              Marble
+              <span>Stone / Natural</span>
+            </button>
+
+            <button
+              class="material-item"
+              data-name="Oak"
+              data-description="Warm grain and natural softness."
+              data-image="https://images.unsplash.com/photo-1531835551805-16d864c8d311?auto=format&fit=crop&w=1400&q=85"
+            >
+              Oak
+              <span>Timber / Warm</span>
+            </button>
+
+            <button
+              class="material-item"
+              data-name="Concrete"
+              data-description="Raw, architectural and structural."
+              data-image="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
+            >
+              Concrete
+              <span>Mineral / Raw</span>
+            </button>
+
+            <button
+              class="material-item"
+              data-name="Glass"
+              data-description="Transparency, reflection and light."
+              data-image="https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=1400&q=85"
+            >
+              Glass
+              <span>Surface / Reflective</span>
+            </button>
+
+          </div>
+
+
+          <div class="material-display">
+
+            <img
+              id="materialImage"
+              src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85"
+              alt="Marble interior material"
+            />
+
+            <div class="material-display-content">
+              <div class="eyebrow" id="materialName">
+                Marble
+              </div>
+
+              <p id="materialDescription">
+                Cool, refined and timeless.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         STYLE FINDER
+         ===================================================== -->
+
+    <section class="section" id="styles">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Style Finder</div>
+            <h2 class="section-title">Find your space.</h2>
+          </div>
+
+          <p class="section-description">
+            Answer four questions and discover your
+            interior direction.
+          </p>
+        </div>
+
+
+        <div class="quiz">
+
+          <div class="quiz-progress">
+            <span id="quizProgress"></span>
+          </div>
+
+          <div id="quizArea">
+
+            <div class="quiz-question" id="quizQuestion"></div>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+          </div>
+
+
+          <div class="quiz-result" id="quizResult">
+
+            <div class="eyebrow">Your ORVÉN style</div>
+
+            <h3 id="resultTitle"></h3>
+
+            <p
+              id="resultDescription"
+              style="color:var(--muted); margin-top:12px; max-width:600px;"
+            ></p>
+
+            <button
+              class="btn btn-primary"
+              id="restartQuiz"
+              style="margin-top:24px;"
+            >
+              Take Again
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         COLOR EXPLORER
+         ===================================================== -->
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Color Explorer</div>
+            <h2 class="section-title">Choose the mood.</h2>
+          </div>
+
+          <p class="section-description">
+            Select a tone and see how the atmosphere changes.
+          </p>
+        </div>
+
+
+        <div class="color-explorer">
+
+          <div class="color-controls">
+
+            <button
+              class="color-btn"
+              style="background:#0B0D0C;"
+              data-color="#0B0D0C"
+              data-label="Obsidian"
+            >
+              <span>Obsidian</span>
+            </button>
+
+            <button
+              class="color-btn"
+              style="background:#18211D;"
+              data-color="#18211D"
+              data-label="Deep Forest"
+            >
+              <span>Deep Forest</span>
+            </button>
+
+            <button
+              class="color-btn"
+              style="background:#A7B8A8;"
+              data-color="#A7B8A8"
+              data-label="Sage Mist"
+            >
+              <span style="color:#0B0D0C;">Sage Mist</span>
+            </button>
+
+            <button
+              class="color-btn"
+              style="background:#E8E9E3;"
+              data-color="#E8E9E3"
+              data-label="Soft Mineral"
+            >
+              <span style="color:#0B0D0C;">Soft Mineral</span>
+            </button>
+
+            <button
+              class="color-btn"
+              style="background:#C8FF6A;"
+              data-color="#C8FF6A"
+              data-label="Acid Lime"
+            >
+              <span style="color:#0B0D0C;">Acid Lime</span>
+            </button>
+
+          </div>
+
+
+          <div class="color-room" id="colorRoom">
+
+            <div class="color-room-label">
+              <div class="eyebrow">Current mood</div>
+              <strong id="colorLabel">Obsidian</strong>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         360 ROOM VIEW
+         ===================================================== -->
+
+    <section class="section">
+      <div class="container">
+
+        <div class="section-header">
+
+          <div>
+            <div class="eyebrow">Immersive View</div>
+            <h2 class="section-title">Walk the room.</h2>
+          </div>
+
+          <p class="section-description">
+            Drag horizontally across the room to explore
+            the panoramic atmosphere.
+          </p>
+
+        </div>
+
+
+        <div class="viewer" id="viewer">
+
+          <div class="viewer-content">
+
+            <div>
+              <div class="eyebrow">360° Room View</div>
+              <h3 style="font-size:25px;font-weight:500;">
+                Casa Nocturne
+              </h3>
+            </div>
+
+            <span class="viewer-badge">
+              DRAG TO EXPLORE
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =====================================================
+         CONSULTATION
+         ===================================================== -->
+
+    <section class="section" id="consultation">
+      <div class="container">
+
+        <div class="consultation">
+
+          <div class="consultation-copy">
+
+            <div class="eyebrow">Interior Consultation</div>
+
+            <h3>
+              Let's create
+              something lasting.
+            </h3>
+
+            <p>
+              Tell us about your space, your lifestyle and
+              your vision. ORVÉN will shape the direction.
+            </p>
+
+          </div>
+
+
+          <form class="form" id="consultationForm">
+
+            <div class="form-grid">
+
+              <input
+                class="input"
+                type="text"
+                placeholder="Your name"
+                required
+              />
+
+              <input
+                class="input"
+                type="email"
+                placeholder="Email address"
+                required
+              />
+
+            </div>
+
+
+            <div class="form-grid">
+
+              <select class="select" required>
+                <option value="">Project type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Hospitality</option>
+                <option>Renovation</option>
+              </select>
+
+              <select class="select" required>
+                <option value="">Approx. budget</option>
+                <option>$5k – $15k</option>
+                <option>$15k – $30k</option>
+                <option>$30k – $75k</option>
+                <option>$75k+</option>
+              </select>
+
+            </div>
+
+
+            <textarea
+              class="textarea"
+              placeholder="Tell us about your project..."
+              required
+            ></textarea>
+
+
+            <button
+              class="btn btn-primary"
+              type="submit"
+            >
+              Request Consultation →
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =======================================================
+       FOOTER
+       ======================================================= -->
+
+  <footer>
+
+    <div class="container">
+
+      <div class="footer-main">
+
+        <div class="footer-brand">
+          ORV<span>É</span>N
+        </div>
+
+        <div class="footer-links">
+          <a href="#projects">Projects</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#materials">Materials</a>
+          <a href="#consultation">Contact</a>
+        </div>
+
+      </div>
+
+
+      <div class="footer-bottom">
+        <span>© 2026 ORVÉN Studio</span>
+        <span>Architectural Night</span>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =======================================================
+       CASE STUDY MODAL
+       ======================================================= -->
+
+  <div class="modal" id="projectModal">
+
+    <div class="modal-card">
+
+      <button class="modal-close" id="modalClose">
+        ✕
+      </button>
+
+      <div class="modal-image">
+        <img id="modalImage" src="" alt="Project image" />
+      </div>
+
+      <div class="modal-content">
+
+        <div class="eyebrow">
+          ORVÉN Case Study
+        </div>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalDescription"></p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div class="toast" id="toast">
+    Saved to your moodboard
+  </div>
+
+
+  <!-- =======================================================
+       JAVASCRIPT
+       ======================================================= -->
+
+  <script>
+
+    /* =======================================================
+       NAV SCROLL
+       ======================================================= */
+
+    const header = document.getElementById("header");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    });
+
+
+    /* =======================================================
+       MOBILE NAV
+       ======================================================= */
+
+    const mobileMenu = document.getElementById("mobileMenu");
+    const nav = document.getElementById("nav");
+
+    mobileMenu.addEventListener("click", () => {
+      nav.classList.toggle("mobile-open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("mobile-open");
+      });
+    });
+
+
+    /* =======================================================
+       ROOM FILTER
+       ======================================================= */
+
+    const roomTabs = document.querySelectorAll("[data-room]");
+    const rooms = document.querySelectorAll(".room-card");
+
+    roomTabs.forEach(tab => {
+
+      tab.addEventListener("click", () => {
+
+        roomTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.room;
+
+        rooms.forEach(room => {
+
+          if (filter === "all" || room.dataset.room === filter) {
+            room.style.display = "";
+          } else {
+            room.style.display = "none";
+          }
+
+        });
+
+      });
+
+    });
+
+
+    /* =======================================================
+       PROJECT FILTER
+       ======================================================= */
+
+    const filterTabs = document.querySelectorAll("[data-filter]");
+    const projects = document.querySelectorAll(".project-card");
+
+    filterTabs.forEach(tab => {
+
+      tab.addEventListener("click", () => {
+
+        filterTabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+
+        projects.forEach(project => {
+
+          if (
+            filter === "all" ||
+            project.dataset.category === filter
+          ) {
+            project.style.display = "";
+          } else {
+            project.style.display = "none";
+          }
+
+        });
+
+      });
+
+    });
+
+
+    /* =======================================================
+       FAVORITES / MOODBOARD
+       ======================================================= */
+
+    let favorites =
+      JSON.parse(localStorage.getItem("orven-favorites") || "[]");
+
+    const toast = document.getElementById("toast");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("active");
+
+      setTimeout(() => {
+        toast.classList.remove("active");
+      }, 1800);
+    }
+
+    document.querySelectorAll(".heart").forEach((heart, index) => {
+
+      const project = heart.closest(".project-card");
+      const title = project.dataset.title;
+
+      if (favorites.includes(title)) {
+        heart.classList.add("saved");
+        heart.textContent = "♥";
+      }
+
+      heart.addEventListener("click", e => {
+
+        e.stopPropagation();
+
+        if (favorites.includes(title)) {
+
+          favorites = favorites.filter(item => item !== title);
+
+          heart.classList.remove("saved");
+          heart.textContent = "♡";
+
+          showToast("Removed from moodboard");
+
+        } else {
+
+          favorites.push(title);
+
+          heart.classList.add("saved");
+          heart.textContent = "♥";
+
+          showToast("Saved to your moodboard");
+
+        }
+
+        localStorage.setItem(
+          "orven-favorites",
+          JSON.stringify(favorites)
+        );
+
+      });
+
+    });
+
+
+    /* =======================================================
+       PROJECT CASE STUDY MODAL
+       ======================================================= */
+
+    const projectModal =
+      document.getElementById("projectModal");
+
+    const modalImage =
+      document.getElementById("modalImage");
+
+    const modalTitle =
+      document.getElementById("modalTitle");
+
+    const modalDescription =
+      document.getElementById("modalDescription");
+
+    const modalClose =
+      document.getElementById("modalClose");
+
+
+    projects.forEach(project => {
+
+      project.addEventListener("click", () => {
+
+        modalTitle.textContent =
+          project.dataset.title;
+
+        modalDescription.textContent =
+          project.dataset.description;
+
+        modalImage.src =
+          project.dataset.image;
+
+        projectModal.classList.add("active");
+
+      });
+
+    });
+
+
+    modalClose.addEventListener("click", () => {
+      projectModal.classList.remove("active");
+    });
+
+
+    projectModal.addEventListener("click", e => {
+
+      if (e.target === projectModal) {
+        projectModal.classList.remove("active");
+      }
+
+    });
+
+
+    /* =======================================================
+       BEFORE / AFTER
+       ======================================================= */
+
+    const beforeAfter =
+      document.getElementById("beforeAfter");
+
+    const beforeAfterRange =
+      document.getElementById("beforeAfterRange");
+
+    beforeAfterRange.addEventListener("input", () => {
+
+      beforeAfter.style.setProperty(
+        "--position",
+        `${beforeAfterRange.value}%`
+      );
+
+    });
+
+
+    /* =======================================================
+       MATERIAL LIBRARY
+       ======================================================= */
+
+    const materialItems =
+      document.querySelectorAll(".material-item");
+
+    const materialImage =
+      document.getElementById("materialImage");
+
+    const materialName =
+      document.getElementById("materialName");
+
+    const materialDescription =
+      document.getElementById("materialDescription");
+
+
+    materialItems.forEach(item => {
+
+      item.addEventListener("click", () => {
+
+        materialItems.forEach(
+          el => el.classList.remove("active")
+        );
+
+        item.classList.add("active");
+
+        materialImage.src =
+          item.dataset.image;
+
+        materialName.textContent =
+          item.dataset.name;
+
+        materialDescription.textContent =
+          item.dataset.description;
+
+      });
+
+    });
+
+
+    /* =======================================================
+       STYLE FINDER QUIZ
+       ======================================================= */
+
+    const quizData = [
+
+      {
+        question: "What atmosphere feels most like home?",
+        options: [
+          { text: "Dark & dramatic", style: "Noir" },
+          { text: "Warm & natural", style: "Organic" },
+          { text: "Clean & quiet", style: "Minimal" },
+          { text: "Bold & expressive", style: "Contemporary" }
+        ]
+      },
+
+      {
+        question: "Which material speaks to you?",
+        options: [
+          { text: "Black stone", style: "Noir" },
+          { text: "Natural timber", style: "Organic" },
+          { text: "White marble", style: "Minimal" },
+          { text: "Metal & glass", style: "Contemporary" }
+        ]
+      },
+
+      {
+        question: "Choose your ideal lighting.",
+        options: [
+          { text: "Low & moody", style: "Noir" },
+          { text: "Warm sunlight", style: "Organic" },
+          { text: "Soft & diffused", style: "Minimal" },
+          { text: "Architectural lighting", style: "Contemporary" }
+        ]
+      },
+
+      {
+        question: "Your perfect living room?",
+        options: [
+          { text: "Charcoal walls + sculpture", style: "Noir" },
+          { text: "Wood + linen + plants", style: "Organic" },
+          { text: "Stone + neutral palette", style: "Minimal" },
+          { text: "Glass + statement furniture", style: "Contemporary" }
+        ]
+      }
+
+    ];
+
+
+    const descriptions = {
+
+      Noir:
+        "Your style is cinematic, intimate and architectural. Think deep tones, dramatic lighting, dark stone and sculptural forms.",
+
+      Organic:
+        "You gravitate toward natural materials, tactile textures, warm timber and spaces that feel connected to nature.",
+
+      Minimal:
+        "Your world is refined and quiet. You prefer clean geometry, soft mineral tones, negative space and timeless materials.",
+
+      Contemporary:
+        "You enjoy expressive architecture, bold furniture, glass, metal and spaces with a strong visual identity."
+
+    };
+
+
+    let quizIndex = 0;
+    let scores = {
+      Noir: 0,
+      Organic: 0,
+      Minimal: 0,
+      Contemporary: 0
+    };
+
+
+    const quizQuestion =
+      document.getElementById("quizQuestion");
+
+    const quizOptions =
+      document.getElementById("quizOptions");
+
+    const quizProgress =
+      document.getElementById("quizProgress");
+
+    const quizArea =
+      document.getElementById("quizArea");
+
+    const quizResult =
+      document.getElementById("quizResult");
+
+
+    function loadQuiz() {
+
+      const question = quizData[quizIndex];
+
+      quizQuestion.textContent =
+        question.question;
+
+      quizOptions.innerHTML = "";
+
+      question.options.forEach(option => {
+
+        const button =
+          document.createElement("button");
+
+        button.className = "quiz-option";
+        button.textContent = option.text;
+
+        button.addEventListener("click", () => {
+
+          scores[option.style]++;
+          quizIndex++;
+
+          if (quizIndex < quizData.length) {
+            loadQuiz();
+          } else {
+            showQuizResult();
+          }
+
+        });
+
+        quizOptions.appendChild(button);
+
+      });
+
+      quizProgress.style.width =
+        `${((quizIndex + 1) / quizData.length) * 100}%`;
+
+    }
+
+
+    function showQuizResult() {
+
+      let result =
+        Object.entries(scores)
+          .sort((a, b) => b[1] - a[1])[0][0];
+
+      quizArea.style.display = "none";
+      quizResult.style.display = "block";
+
+      document.getElementById("resultTitle")
+        .textContent = `${result} Interior`;
+
+      document.getElementById("resultDescription")
+        .textContent = descriptions[result];
+
+      quizProgress.style.width = "100%";
+
+    }
+
+
+    document
+      .getElementById("restartQuiz")
+      .addEventListener("click", () => {
+
+        quizIndex = 0;
+
+        scores = {
+          Noir: 0,
+          Organic: 0,
+          Minimal: 0,
+          Contemporary: 0
+        };
+
+        quizArea.style.display = "";
+        quizResult.style.display = "none";
+
+        loadQuiz();
+
+      });
+
+
+    loadQuiz();
+
+
+    /* =======================================================
+       COLOR EXPLORER
+       ======================================================= */
+
+    const colorRoom =
+      document.getElementById("colorRoom");
+
+    const colorLabel =
+      document.getElementById("colorLabel");
+
+
+    document.querySelectorAll(".color-btn")
+      .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          const color =
+            button.dataset.color;
+
+          colorRoom.style.background = `
+            linear-gradient(
+              135deg,
+              ${color} 0%,
+              #0B0D0C 100%
+            )
+          `;
+
+          colorLabel.textContent =
+            button.dataset.label;
+
+        });
+
+      });
+
+
+    /* =======================================================
+       360 ROOM VIEW SIMULATION
+       ======================================================= */
+
+    const viewer =
+      document.getElementById("viewer");
+
+    let dragging = false;
+    let startX = 0;
+    let rotation = 50;
+
+    viewer.addEventListener("pointerdown", e => {
+
+      dragging = true;
+      startX = e.clientX;
+
+      viewer.setPointerCapture(e.pointerId);
+
+    });
+
+
+    viewer.addEventListener("pointermove", e => {
+
+      if (!dragging) return;
+
+      const delta =
+        e.clientX - startX;
+
+      rotation += delta * 0.3;
+
+      startX = e.clientX;
+
+      viewer.style.backgroundPosition =
+        `${rotation}% center`;
+
+    });
+
+
+    viewer.addEventListener("pointerup", () => {
+      dragging = false;
+    });
+
+    viewer.addEventListener("pointercancel", () => {
+      dragging = false;
+    });
+
+
+    /* =======================================================
+       CONSULTATION FORM
+       ======================================================= */
+
+    document
+      .getElementById("consultationForm")
+      .addEventListener("submit", e => {
+
+        e.preventDefault();
+
+        showToast(
+          "Thank you — consultation request received."
+        );
+
+        e.target.reset();
+
+      });
+
+  </script>
+
+</body>
+</html>
